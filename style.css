@@ -246,6 +246,16 @@ footer .colophon {
   background: var(--surface);
   color: var(--accent-deep);
 }
+.top-link-paper {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #f8f7f3;
+}
+.top-link-paper:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+}
 .top-link-code {
   background: var(--ink);
   border-color: var(--ink);
@@ -255,6 +265,19 @@ footer .colophon {
   background: var(--accent-deep);
   border-color: var(--accent-deep);
   color: #ffffff;
+}
+.top-link-code.top-link-disabled {
+  background: rgba(251, 251, 250, 0.46);
+  border-color: var(--line-strong);
+  border-style: dashed;
+  color: var(--dim);
+  cursor: default;
+  user-select: none;
+}
+.top-link-code.top-link-disabled:hover {
+  background: rgba(251, 251, 250, 0.46);
+  border-color: var(--line-strong);
+  color: var(--dim);
 }
 .lang:hover,
 .toc-trigger:hover {
@@ -619,10 +642,15 @@ h1 span {
   color: var(--dim);
   border-style: dashed;
   background: rgba(251, 251, 250, 0.46);
+  cursor: default;
+  user-select: none;
 }
 .action-pill.action-muted:hover {
-  color: var(--ink);
-  border-style: solid;
+  color: var(--dim);
+  border-color: var(--line-strong);
+  border-style: dashed;
+  background: rgba(251, 251, 250, 0.46);
+  transform: none;
 }
 .hero-lead {
   font-size: 0.86rem;

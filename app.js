@@ -383,14 +383,17 @@ const rowName = (r) => (zh ? r.name_zh : r.name_en);
 function actionButtonsHTML(includeBibtex = true) {
   const links = D.meta.links;
   const paperUrl = (links.paper || links.arxiv || '').trim();
+  const codeUrl = (links.code || '').trim();
   const paperPill = paperUrl
-    ? `<a class="action-pill" href="${paperUrl}" target="_blank" rel="noopener noreferrer">${paperIcon}<span>${t(links.paper_label_en, links.paper_label_zh)} ↗</span></a>`
+    ? `<a class="action-pill action-primary" href="${paperUrl}" target="_blank" rel="noopener noreferrer">${paperIcon}<span>${t(links.paper_label_en, links.paper_label_zh)} ↗</span></a>`
     : '';
-  const codePill = `<a class="action-pill action-primary" href="${links.code}" target="_blank" rel="noopener noreferrer">${githubIcon}<span>${t(links.code_label_en, links.code_label_zh)} ↗</span></a>`;
+  const codePill = codeUrl
+    ? `<a class="action-pill" href="${codeUrl}" target="_blank" rel="noopener noreferrer">${githubIcon}<span>${t(links.code_label_en, links.code_label_zh)} ↗</span></a>`
+    : `<span class="action-pill action-muted" aria-disabled="true" title="${t('Code will be released soon.', '代码将在不久后发布。')}">${githubIcon}<span>${t(links.code_label_en, links.code_label_zh)}</span></span>`;
   const bibPill = includeBibtex
     ? `<a class="action-pill" href="#cite">${citeIcon}<span>BibTeX</span></a>`
     : '';
-  return codePill + paperPill + bibPill;
+  return paperPill + codePill + bibPill;
 }
 
 /* ── Section 00: Overview / Hero (Official Title + 20 Authors + 10 Affiliations + Actions + Seamless Film + KPI Strip) ── */
@@ -1955,7 +1958,7 @@ function cite() {
     6,
     `<div class="duo resources"><div>${cap('06　 /　 Resources|06　 /　 研究资源')}<h2>${t('Paper & code', '论文与代码')}</h2>
 <h3>${t(D.meta.title, D.meta.title_zh)}</h3>
-<p style="margin-top:0.55rem">${t('Open-source training code, checkpoints, and evaluation scripts are maintained on GitHub. If you find FlashMimic useful, please cite the paper below.', '开源训练代码、模型权重与评测脚本发布于 GitHub。若 FlashMimic 对您的研究有所帮助，欢迎引用下方 BibTeX 条目。')}</p>
+<p style="margin-top:0.55rem">${t('Training code, checkpoints, and evaluation scripts will be released soon. If you find FlashMimic useful, please cite the paper below.', '训练代码、模型权重与评测脚本将在不久后发布。若 FlashMimic 对您的研究有所帮助，欢迎引用下方 BibTeX 条目。')}</p>
 <div class="res-actions">${actionButtonsHTML(false)}</div>
 <div class="links">${refs.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('')}</div>
 </div><article id="bib"><div class="spread"><h3>BibTeX</h3>${btn('Copy|复制', 'copy')}</div><pre>${buildBibtex()}</pre></article></div>`,
@@ -2026,11 +2029,16 @@ function draw() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   document.title = t(D.meta.title, D.meta.title_zh);
   const topPaperUrl = (D.meta.links.paper || D.meta.links.arxiv || '').trim();
+  const topCodeUrl = (D.meta.links.code || '').trim();
   const topLinks = `<nav class="top-links" aria-label="${t('Quick links', '快捷链接')}">${
     topPaperUrl
       ? `<a class="top-link top-link-paper" href="${topPaperUrl}" target="_blank" rel="noopener noreferrer">${paperIcon}<span>${t(D.meta.links.paper_label_en, D.meta.links.paper_label_zh)}</span></a>`
       : ''
-  }<a class="top-link top-link-code" href="${D.meta.links.code}" target="_blank" rel="noopener noreferrer">${githubIcon}<span>${t(D.meta.links.code_label_en, D.meta.links.code_label_zh)}</span></a></nav>`;
+  }${
+    topCodeUrl
+      ? `<a class="top-link top-link-code" href="${topCodeUrl}" target="_blank" rel="noopener noreferrer">${githubIcon}<span>${t(D.meta.links.code_label_en, D.meta.links.code_label_zh)}</span></a>`
+      : `<span class="top-link top-link-code top-link-disabled" aria-disabled="true" title="${t('Code will be released soon.', '代码将在不久后发布。')}">${githubIcon}<span>${t(D.meta.links.code_label_en, D.meta.links.code_label_zh)}</span></span>`
+  }</nav>`;
   $('header.topbar').innerHTML = `<div class="shell-bar spread">${mark}<div class="bar">${topLinks}<button type="button" class="lang" aria-label="${t('Switch to Chinese', '切换为英文')}">${t('中文', 'EN')}</button><button type="button" class="toc-trigger" aria-expanded="false" aria-controls="toc" aria-label="${t('Contents', '目录')}">☰ ${t('Contents', '目录')}</button></div></div>`;
 
   $('#toc').innerHTML = `<span class="toc-label">${t('Contents', '目录')}</span><nav class="toc-nav" aria-label="${t('Page sections', '页面目录')}">${views
