@@ -70,10 +70,10 @@ const resolveVideoSrc = (v, forceH264 = false) =>
   v.dataset.base ? v.dataset.base + (forceH264 ? '.mp4' : codecSuffix()) : v.dataset.src || v.getAttribute('src') || '';
 
 const MEDIA_CONFIG = {
-  filmBase: './media/FlashMimic_Showcase',
-  filmPoster: './media/film.webp',
-  filmDurationSec: 67.3,
-  filmDuration: '1:07',
+  filmBase: './media/FlashMimic_Showcase_v8',
+  filmPoster: './media/film_v8.webp',
+  filmDurationSec: 77.0,
+  filmDuration: '01:17',
   filmHasAudio: true,
   studioMultiCodec: true,
   realBaseDir: './real',
@@ -81,12 +81,15 @@ const MEDIA_CONFIG = {
 };
 
 const filmChapters = [
-  [0, '00:00', 'Opening|开场'],
-  [3.6, '00:03', 'Single-GPU Training|单卡训练与覆盖'],
-  [21.6, '00:21', 'Terrain & Perturbations|地形与外扰'],
-  [38.0, '00:38', 'EngineAI T800|扩展至 T800'],
-  [47.9, '00:47', 'Real-World Unitree G1|Unitree G1 真机部署'],
-  [63.6, '01:03', 'FlashMimic|片尾'],
+  [0.0, '00:00', 'Opening|开场'],
+  [3.6, '00:03', 'Single-GPU Training|单卡训练'],
+  [7.9, '00:07', 'Unitree G1 in Motion|Unitree G1 动作展示'],
+  [21.6, '00:21', 'Fast & Precise|速度与精度'],
+  [25.8, '00:25', 'Matched Budget Comparison|等预算对比'],
+  [31.3, '00:31', 'Terrain & Perturbations|地形与外扰'],
+  [47.7, '00:47', 'EngineAI T800|扩展至 T800'],
+  [57.6, '00:57', 'Real-World Unitree G1|Unitree G1 真机部署'],
+  [73.3, '01:13', 'FlashMimic|片尾'],
 ];
 
 const video = (id, label, eager = false) => {
@@ -115,8 +118,9 @@ function scrubberHTML(chapters = [], durationLabel = MEDIA_CONFIG.filmDuration, 
   const dur = MEDIA_CONFIG.filmDurationSec;
   const nodesHtml = chapters
     .map(([sec, tc, label], k) => {
-      const pct = ((sec / dur) * 100).toFixed(3);
-      const edge = k === 0 ? 'left' : k === chapters.length - 1 ? 'right' : 'mid';
+      const pctNum = (sec / dur) * 100;
+      const pct = pctNum.toFixed(3);
+      const edge = k === 0 || pctNum < 14 ? 'left' : k === chapters.length - 1 || pctNum > 86 ? 'right' : 'mid';
       return `<button type="button" class="fm-node ${k === 0 ? 'active' : ''}" data-seek="${sec}" data-edge="${edge}" style="left:${pct}%" aria-label="${tc} ${tr(label)}"><i class="fm-dot"></i><span class="fm-tip"><b>${tc}</b>${tr(label)}</span></button>`;
     })
     .join('');
@@ -2118,7 +2122,7 @@ function draw() {
     hasAudio: MEDIA_CONFIG.filmHasAudio,
     onFullscreenFallback: ({ unmuted } = {}) =>
       openLightbox({
-        heading: t('FlashMimic · 67 s Flagship Film', 'FlashMimic · 67 秒旗舰短片'),
+        heading: t('FlashMimic · 77 s Flagship Film', 'FlashMimic · 77 秒旗舰短片'),
         sub: '1080p 60 fps',
         base: MEDIA_CONFIG.filmBase,
         poster: MEDIA_CONFIG.filmPoster,

@@ -2123,6 +2123,9 @@ dialog::backdrop {
     font-size: 0.7rem;
     gap: 0.4rem;
   }
+  .fm-node {
+    width: 16px;
+  }
   .fm-chapter-now {
     font-size: 0.7rem;
   }
