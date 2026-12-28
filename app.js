@@ -382,10 +382,10 @@ const rowName = (r) => (zh ? r.name_zh : r.name_en);
 
 function actionButtonsHTML(includeBibtex = true) {
   const links = D.meta.links;
-  const paperUrl = (links.arxiv || '').trim();
+  const paperUrl = (links.paper || links.arxiv || '').trim();
   const paperPill = paperUrl
     ? `<a class="action-pill" href="${paperUrl}" target="_blank" rel="noopener noreferrer">${paperIcon}<span>${t(links.paper_label_en, links.paper_label_zh)} ↗</span></a>`
-    : `<a class="action-pill action-muted" href="#cite" aria-label="${t('Paper preprint coming soon', '预印本即将公开')}">${paperIcon}<span>${t(links.paper_label_en, links.paper_label_zh)}</span></a>`;
+    : '';
   const codePill = `<a class="action-pill action-primary" href="${links.code}" target="_blank" rel="noopener noreferrer">${githubIcon}<span>${t(links.code_label_en, links.code_label_zh)} ↗</span></a>`;
   const bibPill = includeBibtex
     ? `<a class="action-pill" href="#cite">${citeIcon}<span>BibTeX</span></a>`
@@ -440,7 +440,8 @@ function hero() {
           `<div><span class="kpi-kicker">${tr(k)}</span><b>${v}<em>${u}</em></b><span class="kpi-label">${tr(l)}</span></div>`,
       )
       .join('')}</div>
-<p class="hero-lead">${t(D.meta.lead_en, D.meta.lead_zh)}</p>`,
+<p class="hero-lead">${t(D.meta.lead_en, D.meta.lead_zh)}</p>
+${D.meta.abstract_en ? `<div class="hero-abstract" aria-label="${t('Abstract', '摘要')}"><span class="abs-label">${t('Abstract', '摘要')}</span><p>${t(D.meta.abstract_en, D.meta.abstract_zh)}</p></div>` : ''}`,
   );
 }
 
@@ -1881,7 +1882,8 @@ function renderRobustnessTab(tabIdx) {
     const t6 = D.table6_terrain;
     return `<p style="font-size:0.85rem;margin-bottom:0.9rem">${t(t6.summary_en, t6.summary_zh)}</p>
     ${bars(t6.bar_labels, t6.bar_values, t6.bar_focus_index)}
-    ${table(t6.headers, t6.rows, t6.accent_rows)}`;
+    ${table(t6.headers, t6.rows, t6.accent_rows)}
+    ${t6.note_en ? note(`${t6.note_en}|${t6.note_zh}`) : ''}`;
   }
   if (tabIdx === 2) {
     const t7 = D.table7_t800;
@@ -2023,7 +2025,13 @@ window.addEventListener(
 function draw() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   document.title = t(D.meta.title, D.meta.title_zh);
-  $('header.topbar').innerHTML = `<div class="shell-bar spread">${mark}<div class="bar"><button type="button" class="lang" aria-label="${t('Switch to Chinese', '切换为英文')}">${t('中文', 'EN')}</button><button type="button" class="toc-trigger" aria-expanded="false" aria-controls="toc" aria-label="${t('Contents', '目录')}">☰ ${t('Contents', '目录')}</button></div></div>`;
+  const topPaperUrl = (D.meta.links.paper || D.meta.links.arxiv || '').trim();
+  const topLinks = `<nav class="top-links" aria-label="${t('Quick links', '快捷链接')}">${
+    topPaperUrl
+      ? `<a class="top-link top-link-paper" href="${topPaperUrl}" target="_blank" rel="noopener noreferrer">${paperIcon}<span>${t(D.meta.links.paper_label_en, D.meta.links.paper_label_zh)}</span></a>`
+      : ''
+  }<a class="top-link top-link-code" href="${D.meta.links.code}" target="_blank" rel="noopener noreferrer">${githubIcon}<span>${t(D.meta.links.code_label_en, D.meta.links.code_label_zh)}</span></a></nav>`;
+  $('header.topbar').innerHTML = `<div class="shell-bar spread">${mark}<div class="bar">${topLinks}<button type="button" class="lang" aria-label="${t('Switch to Chinese', '切换为英文')}">${t('中文', 'EN')}</button><button type="button" class="toc-trigger" aria-expanded="false" aria-controls="toc" aria-label="${t('Contents', '目录')}">☰ ${t('Contents', '目录')}</button></div></div>`;
 
   $('#toc').innerHTML = `<span class="toc-label">${t('Contents', '目录')}</span><nav class="toc-nav" aria-label="${t('Page sections', '页面目录')}">${views
     .map(([id, label], i) => `<a href="#${id}"${i === 0 ? ' class="active" aria-current="location"' : ''}><span>${num(i)}</span>${tr(label)}</a>`)
