@@ -23,6 +23,8 @@ const githubIcon =
   '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>';
 const paperIcon =
   '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>';
+const ckptIcon =
+  '<svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/><path d="M4 7.5 12 12l8-4.5M12 12v9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/></svg>';
 const citeIcon =
   '<svg viewBox="0 0 24 24"><path d="M7 7h10M7 12h10M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>';
 
@@ -388,16 +390,20 @@ function actionButtonsHTML(includeBibtex = true) {
   const links = D.meta.links;
   const paperUrl = (links.paper || links.arxiv || '').trim();
   const codeUrl = (links.code || '').trim();
+  const ckptUrl = (links.checkpoints || '').trim();
   const paperPill = paperUrl
     ? `<a class="action-pill action-primary" href="${paperUrl}" target="_blank" rel="noopener noreferrer">${paperIcon}<span>${t(links.paper_label_en, links.paper_label_zh)} ↗</span></a>`
     : '';
   const codePill = codeUrl
     ? `<a class="action-pill" href="${codeUrl}" target="_blank" rel="noopener noreferrer">${githubIcon}<span>${t(links.code_label_en, links.code_label_zh)} ↗</span></a>`
     : `<span class="action-pill action-muted" aria-disabled="true" title="${t('Code will be released soon.', '代码将在不久后发布。')}">${githubIcon}<span>${t(links.code_label_en, links.code_label_zh)}</span></span>`;
+  const ckptPill = ckptUrl
+    ? `<a class="action-pill" href="${ckptUrl}" target="_blank" rel="noopener noreferrer">${ckptIcon}<span>${t(links.checkpoints_label_en, links.checkpoints_label_zh)} ↗</span></a>`
+    : '';
   const bibPill = includeBibtex
     ? `<a class="action-pill" href="#cite">${citeIcon}<span>BibTeX</span></a>`
     : '';
-  return paperPill + codePill + bibPill;
+  return paperPill + codePill + ckptPill + bibPill;
 }
 
 /* ── Section 00: Overview / Hero (Official Title + 20 Authors + 10 Affiliations + Actions + Seamless Film + KPI Strip) ── */
@@ -1962,7 +1968,7 @@ function cite() {
     6,
     `<div class="duo resources"><div>${cap('06　 /　 Resources|06　 /　 研究资源')}<h2>${t('Paper & code', '论文与代码')}</h2>
 <h3>${t(D.meta.title, D.meta.title_zh)}</h3>
-<p style="margin-top:0.55rem">${t('Training code and evaluation scripts are available on GitHub (checkpoints not yet uploaded). If you find FlashMimic useful, please cite the paper below.', '训练代码与评测脚本已在 GitHub 开源（模型权重暂未上传）。若 FlashMimic 对您的研究有所帮助，欢迎引用下方 BibTeX 条目。')}</p>
+<p style="margin-top:0.55rem">${t('Training code and evaluation scripts are available on GitHub; the verified Unitree G1 H200 1.5h EMA simulation checkpoint (actor_ema.pt, policy.onnx, and params/deploy.yaml for Sim2Sim/Viser) is hosted on HuggingFace. If you find FlashMimic useful, please cite the paper below.', '训练代码与评测脚本已在 GitHub 开源；经核验的 Unitree G1 H200 1.5h EMA 仿真权重（actor_ema.pt、policy.onnx 与 params/deploy.yaml，适用于 Sim2Sim/Viser）已发布至 HuggingFace。若 FlashMimic 对您的研究有所帮助，欢迎引用下方 BibTeX 条目。')}</p>
 <div class="res-actions">${actionButtonsHTML(false)}</div>
 <div class="links">${refs.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('')}</div>
 </div><article id="bib"><div class="spread"><h3>BibTeX</h3>${btn('Copy|复制', 'copy')}</div><pre>${buildBibtex()}</pre></article></div>`,
