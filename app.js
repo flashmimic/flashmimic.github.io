@@ -1962,7 +1962,7 @@ function cite() {
     6,
     `<div class="duo resources"><div>${cap('06　 /　 Resources|06　 /　 研究资源')}<h2>${t('Paper & code', '论文与代码')}</h2>
 <h3>${t(D.meta.title, D.meta.title_zh)}</h3>
-<p style="margin-top:0.55rem">${t('Training code, checkpoints, and evaluation scripts will be released soon. If you find FlashMimic useful, please cite the paper below.', '训练代码、模型权重与评测脚本将在不久后发布。若 FlashMimic 对您的研究有所帮助，欢迎引用下方 BibTeX 条目。')}</p>
+<p style="margin-top:0.55rem">${t('Training code and evaluation scripts are available on GitHub (checkpoints not yet uploaded). If you find FlashMimic useful, please cite the paper below.', '训练代码与评测脚本已在 GitHub 开源（模型权重暂未上传）。若 FlashMimic 对您的研究有所帮助，欢迎引用下方 BibTeX 条目。')}</p>
 <div class="res-actions">${actionButtonsHTML(false)}</div>
 <div class="links">${refs.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('')}</div>
 </div><article id="bib"><div class="spread"><h3>BibTeX</h3>${btn('Copy|复制', 'copy')}</div><pre>${buildBibtex()}</pre></article></div>`,
